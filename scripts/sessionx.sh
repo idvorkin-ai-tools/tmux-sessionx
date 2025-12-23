@@ -30,7 +30,8 @@ tmux_option_or_fallback() {
 input() {
 	default_window_mode=${extra_options["window-mode"]}
 	if [[ "$default_window_mode" == "on" ]]; then
-		tmux list-windows -a -F '#{session_name}:#{window_index} #{window_name}'
+		# List panes with session, window, pane index and titles for fzf searching
+		tmux list-panes -a -F '#{session_name}:#{window_index}.#{pane_index} #{window_name} #{pane_title}'
 	else
 		filter_current_session=${extra_options["filter-current"]}
 		if [[ "$filter_current_session" == "true" ]]; then
